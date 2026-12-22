@@ -1,0 +1,15 @@
+{
+  "setup": [
+    "docker compose up -d db",
+    "pnpm install --frozen-lockfile",
+    "pnpm prisma migrate deploy",
+    "pnpm db:seed"
+  ],
+  "start": "pnpm dev",
+  "url": "http://localhost:3000",
+  "health": "/",
+  "timeoutSeconds": 120,
+  "env": { "NODE_ENV": "development" },
+  "teardown": ["docker compose stop db"],
+  "testAccounts": "Seeded test users and passwords live in the seed script; never real accounts."
+}

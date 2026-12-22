@@ -31,7 +31,7 @@ fi
 if has go.mod; then lang="$lang Go"; cmds+=("lint: go vet ./..." "test: go test ./..."); fi
 if has Gemfile; then lang="$lang Ruby"; grep -q rails Gemfile && fw="$fw rails"; cmds+=("test: bin/rails test or bundle exec rspec"); fi
 if has composer.json; then lang="$lang PHP"; grep -q laravel composer.json && fw="$fw laravel"; cmds+=("test: php artisan test"); fi
-if has Cargo.toml; then lang="$lang Rust"; cmds+=("lint: cargo clippy -- -D warnings" "test: cargo test"); fi
+if has Cargo.toml; then lang="$lang Rust"; cmds+=("lint: cargo clippy --all-targets -- -D warnings" "test: cargo test"); fi
 
 # Monorepo / workspaces
 mono=""

@@ -68,7 +68,7 @@ if [ -f pyproject.toml ] || [ -f requirements.txt ]; then
 fi
 
 [ -f go.mod ] && { gate "go vet" "go vet ./..."; gate "go test" "go test ./..."; }
-[ -f Cargo.toml ] && { gate "clippy" "cargo clippy -q -- -D warnings"; gate "cargo test" "cargo test -q"; }
+[ -f Cargo.toml ] && { gate "clippy" "cargo clippy -q --all-targets -- -D warnings"; gate "cargo test" "cargo test -q"; }
 
 # Hygiene checks on changed files vs main (or all tracked files if no main)
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then

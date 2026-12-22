@@ -18,3 +18,11 @@
 /storage/framework/sessions/
 /target
 Thumbs.db
+
+# saas-forge per-machine output
+.forge/logs/
+.forge/run/
+.forge/gate-logs/
+.forge/activity.log
+.forge/ux/
+.forge/qa/*.png

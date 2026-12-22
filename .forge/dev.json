@@ -1,0 +1,13 @@
+{
+  "setup": [
+    "npm install --no-audit --no-fund",
+    "laravel migrate"
+  ],
+  "start": "npm run dev",
+  "url": "http://localhost:8000",
+  "health": "/",
+  "timeoutSeconds": 300,
+  "env": {},
+  "teardown": [],
+  "testAccounts": "Create test users through the app's factories/seeders (database/seeders); never real accounts."
+}

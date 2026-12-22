@@ -6,3 +6,5 @@
 *.rs diff=rust
 
 /CONTRIBUTING.md export-ignore
+.forge/progress.md merge=union
+.forge/lessons.md merge=union
